@@ -1,6 +1,6 @@
 ---
 title: "Embodying Antiracist Christianity: Trauma, Transformation, and Liberation in the Church"
-date: 2026-10-25
+date: 2026-12-04
 category: "Theology · Antiracism & Liberation"
 featured: true
 new_release: true
@@ -8,7 +8,10 @@ cover: /assets/images/books/embodying-antiracist-christianity.jpg
 # Title changed from "Liberating Bodies: Collective Transformation in a
 # 21st Century Whitelash" per client feedback 2026-10-25 — now published
 # by Penguin Random House (was North Atlantic Books) under this new
-# title. Cover image arrived 2026-11-04.
+# title. Cover image updated 2026-12-04 to the client's latest version,
+# which credits the foreword/afterword authors (see body copy below).
+# description/excerpt and body copy are the client's own text from her
+# 2026-12-04 feedback (the "Description" and "About this Book" sections).
 # No confirmed on-sale date yet, so badge_label/on_sale_date are left
 # unset (badge defaults to "New Release" — consider "Preorder Now"
 # once there's a firmer date). formats dropped (Hardcover/eBook/audio
@@ -20,12 +23,27 @@ vendors:
   - name: "Preorder on Amazon"
     url: "https://www.amazon.com/dp/B0HDXVWM2Q?lv=shuf&redirect=true&tag=randohouseinc7986-20&channelId=1&plpRedirect=mhFallback"
 description: >-
-  [Marcia's description of Embodying Antiracist Christianity goes here —
-  what the book explores, who it's for, and why she wrote it.]
+  Jesus's message of love and liberation has been captured by white
+  supremacy and co-opted by Empire. And to get out from under these
+  distortions, we can't just think our way free: we need to embody
+  liberation in body, mind, soul, and action. I wrote this book to
+  invite you, the reader, into a deeply embodied practice that connects
+  to the true liberating heart of our capacity for right relationship.
+  I believe Christianity is a faith that is visceral, relational, alive,
+  and grounded in love and compassion, not just "progressive niceness."
+  This book is an invitation to decolonize Christianity while reclaiming
+  our bodies and recovering more courageous, honest ways of being in
+  community. The work of liberation is difficult and long, and it is
+  also a pathway to our deepest healing: our shared humanity and our
+  holy imagination.
 excerpt: >-
-  [Marcia's description of Embodying Antiracist Christianity goes here —
-  what the book explores, who it's for, and why she wrote it.]
+  Jesus's message of love and liberation has been captured by white
+  supremacy and co-opted by Empire. And to get out from under these
+  distortions, we can't just think our way free: we need to embody
+  liberation in body, mind, soul, and action.
 ---
-[Marcia's fuller description of Embodying Antiracist Christianity goes here — the questions the book asks, who it's for, and why she wrote it.]
+In a time of resurgent white supremacy, nationalism, and deepening political and theological divisions, this book offers a radical vision of liberation rooted in embodiment, collective healing, and transformative practice. Social change actually lives in and emerges in bodies. Bodies need liberating and bodies have liberating capacity. This book is written for you, any human being who yearns for a better world and who believes the world can change. These pages invite readers into a deeply embodied practice and intentional reflection on where you are in the story of mutual liberation. Exploring what it means for a faith community to become trauma-wise, antiracist, and decolonizing, this book has concrete practices and vivid examples of how this work can come alive in your own life and community.
+
+With a foreword by Rev. Dr. Tami Forte Logan and an afterword by Tena Okun.
 
 Published by Penguin Random House.

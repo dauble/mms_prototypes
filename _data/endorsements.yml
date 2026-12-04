@@ -8,14 +8,29 @@
 # - Backlist endorsements (Let the Bones Dance, Touchdowns for Jesus,
 #   A Body Broken A Body Betrayed) received from the client 2026-08-13.
 # - Liberating Bodies was retitled to Embodying Antiracist Christianity
-#   per client feedback 2026-10-25 (now with Penguin Random House);
-#   the one endorsement received so far (also used as the speaking-page
-#   testimonial, see speaking_testimonials.yml) is below. Add more as
-#   they come in.
+#   per client feedback 2026-10-25 (now with Penguin Random House).
+#   The client sent a full batch of advance-praise quotes 2026-12-04 and
+#   said to use "any/all... as you feel will be impactful" — these six
+#   (plus the earlier Yoo quote, also used as the speaking-page
+#   testimonial, see speaking_testimonials.yml) are a curated one-quote-
+#   per-endorser selection, not every fragment supplied. Let the client
+#   know if they'd rather see different lines from any of these people.
 
 embodying-antiracist-christianity:
   - quote: "Marcia Mount Shoop simultaneously inspires and challenges us to break free from harmful cultures and oppressive systems, including those that exist within our familiar Christian traditions, so that we may dream of and build a better world together."
     source: "Dr. William Yoo, Columbia Presbyterian Seminary, Atlanta, GA"
+  - quote: "A welcome remedy to the standard approach to antiracism in progressive American churches... Every pastor and church leader seeking to move from performance to authentic embodied antiracist practice should read this book."
+    source: "Rev. Dr. Benjamin Boswell, author of <em>Confronting Whiteness: A Spiritual Journey of Reflection, Conversation, and Transformation</em>, and lead pastor of Collective Liberation Church in Charlotte, NC"
+  - quote: "Liberation is not a metaphor, and Marcia Mount Shoop refuses to let it remain one. This book challenges us to move beyond the comfort of knowing better and into the courageous, uncomfortable, deeply relational practice of becoming different—together."
+    source: "Desireé B. Stephens, CPS-P, Somatic Educator, Counselor, Community Builder, Founder of Make Shi(f)t Happen"
+  - quote: "...the elixir we need."
+    source: "Kevin Blackiston, Professor of the Practice, University of Maryland School of Journalism, ESPN Commentator"
+  - quote: "Rev. Dr. Mount Shoop writes with a searing brilliance and disarming candor while demonstrating her commitments to liberation, anti-racism, theology, trauma-wise care, and mutual liberation."
+    source: "Ebony Grisom, Director of Protestant Life, Georgetown University"
+  - quote: "Several books address the need to dismantle white supremacy culture in church and society, but few invite and encourage the reader to participate in that dismantling like this one... an accessible, searing text."
+    source: "Dr. David Jensen, Professor in the Clarence N. and Betty B. Frierson Distinguished Chair of Reformed Theology, Austin Seminary"
+  - quote: "Don't read this book if you wish to remain comfortable. Only read it if ... you are weary of the status quo and long for collective liberation in the U.S. context. Only read it if you are willing to confront the hard truths of white supremacy culture, how it seeps into our blood and bones, even in well-intentioned white progressive collective spaces like church."
+    source: "Dr. Martha Moore-Keish, J. B. Green Professor of Theology, Columbia Seminary"
 
 let-the-bones-dance:
   - quote: "Beautifully written and deeply felt. This work offers a vivid theology relocated in the flesh and blood of life's utter physicality. Finally a book to recommend when people ask about resources on bodies and theology."
