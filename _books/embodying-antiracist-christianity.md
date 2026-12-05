@@ -5,6 +5,8 @@ category: "Theology · Antiracism & Liberation"
 featured: true
 new_release: true
 cover: /assets/images/books/embodying-antiracist-christianity.jpg
+badge_label: "Coming May 11, 2027"
+on_sale_date: "May 11, 2027"
 # Title changed from "Liberating Bodies: Collective Transformation in a
 # 21st Century Whitelash" per client feedback 2026-10-25 — now published
 # by Penguin Random House (was North Atlantic Books) under this new
@@ -12,16 +14,18 @@ cover: /assets/images/books/embodying-antiracist-christianity.jpg
 # which credits the foreword/afterword authors (see body copy below).
 # description/excerpt and body copy are the client's own text from her
 # 2026-12-04 feedback (the "Description" and "About this Book" sections).
-# No confirmed on-sale date yet, so badge_label/on_sale_date are left
-# unset (badge defaults to "New Release" — consider "Preorder Now"
-# once there's a firmer date). formats dropped (Hardcover/eBook/audio
-# unconfirmed) — add back once known.
+# On-sale date confirmed by the client 2026-12-05 (same date the book
+# originally had under its old title). formats still dropped
+# (Hardcover/eBook/audio unconfirmed) — add back once known.
 vendors:
   - name: "Preorder now from Penguin Random House"
     url: "https://www.penguinrandomhouse.com/books/855156/embodying-antiracist-christianity-by-marcia-w-mount-shoop-phd/"
     primary: true
   - name: "Preorder on Amazon"
     url: "https://www.amazon.com/dp/B0HDXVWM2Q?lv=shuf&redirect=true&tag=randohouseinc7986-20&channelId=1&plpRedirect=mhFallback"
+press:
+  - quote: "Liberation is not a metaphor, and Marcia Mount Shoop refuses to let it remain one."
+    source: "Desireé B. Stephens, CPS-P, Somatic Educator, Counselor, Community Builder, Founder of Make Shi(f)t Happen"
 description: >-
   Jesus's message of love and liberation has been captured by white
   supremacy and co-opted by Empire. And to get out from under these
