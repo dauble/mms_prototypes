@@ -2,7 +2,11 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
-## 2026-11-04 — Removed CTA band placeholder label
+## 2026-12-04 — Embodying Antiracist Christianity: updated cover, real copy, endorsements
+
+- **Cover image replaced** (`assets/images/books/embodying-antiracist-christianity.jpg` + `.webp`) with the client's latest version, which credits the foreword and afterword authors.
+- **Real description copy**: `description`/`excerpt` front matter and the "About This Book" body text replaced with the client's own copy (no longer bracketed placeholders). `excerpt` uses the opening of her "Description" text as a shorter homepage teaser; the book detail page's `description` carries the full passage. Added a line crediting the foreword (Rev. Dr. Tami Forte Logan) and afterword (Tena Okun) authors, per the updated cover.
+- **Six new endorsements added** to `_data/endorsements.yml` (Revs./Drs. Boswell, Stephens, Blackiston, Grisom, Jensen, and Moore-Keish), alongside the existing Yoo quote — a curated one-quote-per-endorser selection from the client's larger batch ("use any/all... as you feel will be impactful"); flagged in a code comment in case she'd rather see different lines.
 
 - Removed the leftover "PHOTO: speaking engagement — full-bleed" placeholder label from the shared CTA band (`_includes/cta-band.html`), which sits above the footer on About, Books, Press, Talks, Contact, and Consulting. Also deleted its now-unused `.cta-band__label` rule from `assets/css/main.css`. The band's background, scrim, copy, and Inquire button are unchanged.
 
