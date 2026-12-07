@@ -2,6 +2,16 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-07 — Simplified the Boswell endorsement
+
+- The client re-sent the same 2026-12-05 feedback without answering the question raised about the Rev. Dr. Benjamin Boswell quote in `_data/endorsements.yml`, so resolved it with the safer option: it was two separate fragments of his stitched together with an ellipsis; now it's just his single strongest complete line ("Every pastor and church leader seeking to move from performance to authentic embodied antiracist practice should read this book."), so nothing attributed to him combines non-adjacent phrases. Easy to revisit if she'd rather have a different line or the fuller two-part version back.
+
+## 2026-12-05 — Top-of-page endorsement, confirmed on-sale date, bio update
+
+- **Endorsement moved up**: added a `press:` entry (the Desireé B. Stephens quote, "Liberation is not a metaphor...") to `_books/embodying-antiracist-christianity.md`. It now renders as a full-width pull-quote band immediately after the hero on the homepage (already supported by `index.md`) and immediately after the title/cover/vendor block on the book detail page — moved `{% if page.press %}` in `_layouts/book.html` above "About This Book" (was below it) so it reads as "near the top" there too. No other book currently sets `press:`, so this reorder doesn't change anything else.
+- **On-sale date confirmed**: client confirmed May 11, 2027 (the same date the book had under its old title). Added `badge_label`/`on_sale_date` back to the book's front matter — the homepage badge and "On sale beginning..." note now show it again.
+- **About page bio updated**: second paragraph now leads with the new book title and its May 11, 2027 release date, ahead of the existing *Let the Bones Dance* / *Touchdowns for Jesus* / *A Body Broken, A Body Betrayed* sentences (unchanged).
+
 ## 2026-12-04 — Embodying Antiracist Christianity: updated cover, real copy, endorsements
 
 - **Cover image replaced** (`assets/images/books/embodying-antiracist-christianity.jpg` + `.webp`) with the client's latest version, which credits the foreword and afterword authors.
