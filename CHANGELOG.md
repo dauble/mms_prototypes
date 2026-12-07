@@ -2,6 +2,10 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-08 — Interleaved the endorsement order
+
+- Per client feedback: the 10 `embodying-antiracist-christianity` endorsements in `_data/endorsements.yml` were reordered so Rev. Dr. Benjamin Boswell's four entries are spread throughout the list instead of consecutive. This is a fixed reorder, not per-visitor randomization — the carousel has no shuffle logic, so the order is the same for every visitor and every page load.
+
 ## 2026-12-07 — All four Boswell lines added as separate endorsements
 
 - Resolved the open question about the Rev. Dr. Benjamin Boswell quote in `_data/endorsements.yml`: client confirmed she wants all four of his original lines ("A welcome remedy...", "An astute and practical exploration.", "A first hand account...", and "Every pastor and church leader...") listed as four separate entries under his name, rather than combined into one or trimmed to a single line. `embodying-antiracist-christianity` now has 10 endorsement entries total.
