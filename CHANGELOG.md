@@ -2,9 +2,9 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
-## 2026-12-07 — Simplified the Boswell endorsement
+## 2026-12-07 — All four Boswell lines added as separate endorsements
 
-- The client re-sent the same 2026-12-05 feedback without answering the question raised about the Rev. Dr. Benjamin Boswell quote in `_data/endorsements.yml`, so resolved it with the safer option: it was two separate fragments of his stitched together with an ellipsis; now it's just his single strongest complete line ("Every pastor and church leader seeking to move from performance to authentic embodied antiracist practice should read this book."), so nothing attributed to him combines non-adjacent phrases. Easy to revisit if she'd rather have a different line or the fuller two-part version back.
+- Resolved the open question about the Rev. Dr. Benjamin Boswell quote in `_data/endorsements.yml`: client confirmed she wants all four of his original lines ("A welcome remedy...", "An astute and practical exploration.", "A first hand account...", and "Every pastor and church leader...") listed as four separate entries under his name, rather than combined into one or trimmed to a single line. `embodying-antiracist-christianity` now has 10 endorsement entries total.
 
 ## 2026-12-05 — Top-of-page endorsement, confirmed on-sale date, bio update
 

@@ -15,14 +15,20 @@
 #   testimonial, see speaking_testimonials.yml) are a curated one-quote-
 #   per-endorser selection, not every fragment supplied. Let the client
 #   know if they'd rather see different lines from any of these people.
-#   Boswell's quote (below) was originally two separate fragments he
-#   sent stitched together with an ellipsis; per client feedback
-#   2026-12-07, simplified to his single strongest complete line instead
-#   so nothing presented under his name combines non-adjacent phrases.
+#   Boswell's quote went through a few revisions: first two fragments
+#   stitched together with an ellipsis, then simplified to one line;
+#   per client feedback 2026-12-07, now all four of his original lines
+#   are listed as separate entries under his name, none combined.
 
 embodying-antiracist-christianity:
   - quote: "Marcia Mount Shoop simultaneously inspires and challenges us to break free from harmful cultures and oppressive systems, including those that exist within our familiar Christian traditions, so that we may dream of and build a better world together."
     source: "Dr. William Yoo, Columbia Presbyterian Seminary, Atlanta, GA"
+  - quote: "A welcome remedy to the standard approach to antiracism in progressive American churches."
+    source: "Rev. Dr. Benjamin Boswell, author of <em>Confronting Whiteness: A Spiritual Journey of Reflection, Conversation, and Transformation</em>, and lead pastor of Collective Liberation Church in Charlotte, NC"
+  - quote: "An astute and practical exploration."
+    source: "Rev. Dr. Benjamin Boswell, author of <em>Confronting Whiteness: A Spiritual Journey of Reflection, Conversation, and Transformation</em>, and lead pastor of Collective Liberation Church in Charlotte, NC"
+  - quote: "A first hand account of a pastor in the trenches of ministry engaged in the messy and difficult work of antiracism."
+    source: "Rev. Dr. Benjamin Boswell, author of <em>Confronting Whiteness: A Spiritual Journey of Reflection, Conversation, and Transformation</em>, and lead pastor of Collective Liberation Church in Charlotte, NC"
   - quote: "Every pastor and church leader seeking to move from performance to authentic embodied antiracist practice should read this book."
     source: "Rev. Dr. Benjamin Boswell, author of <em>Confronting Whiteness: A Spiritual Journey of Reflection, Conversation, and Transformation</em>, and lead pastor of Collective Liberation Church in Charlotte, NC"
   - quote: "Liberation is not a metaphor, and Marcia Mount Shoop refuses to let it remain one. This book challenges us to move beyond the comfort of knowing better and into the courageous, uncomfortable, deeply relational practice of becoming different—together."
