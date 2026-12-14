@@ -1,11 +1,10 @@
-# marciamountshoop.com — prototype site
+# marciamountshoop.com — author site
 
-An internal, client-facing Jekyll site for reviewing design directions for
-Marcia Mount Shoop's author website. This is **not** the live site — every
-page is `noindex`/`nofollow` and `robots.txt` disallows all crawling. It's
-a complete, click-through site (Home, Books, Book Detail, Writing & Talks,
-Speaking, About, Contact) built around "Navy Classic," the design
-direction the client has chosen.
+A Jekyll site for Marcia Mount Shoop's author website, in production launch
+prep. It's a complete, click-through site (Home, Books, Book Detail,
+Writing & Talks, Speaking, About, Contact) built around "Navy Classic," the
+design direction the client has chosen. `robots.txt` allows crawling and a
+sitemap is generated.
 
 ## What's been built
 
@@ -82,10 +81,10 @@ Visit `http://localhost:4000`.
   here…]` throughout the collections marks real content Marcia still
   needs to supply.
 - **Social URLs**: update `social_links` in `_config.yml`.
-- **Before going live**: remove the `noindex` meta tag, and re-enable
-  `jekyll-sitemap` + a real `llms.txt` (both were removed here since this
-  hub isn't meant to be indexed).
-- **`site.url`** in `_config.yml` should match the live domain.
+- **Still pending**: a real `llms.txt`.
+- **`site.url`** / **`baseurl`** in `_config.yml` need to match the final
+  production host/domain once the site moves off the interim
+  `davidauble.com/mms_prototypes/` URL.
 
 ## SEO / AEO / social sharing
 
@@ -94,5 +93,5 @@ Visit `http://localhost:4000`.
 - `schema.org/Person` JSON-LD is included on every page; each book page
   adds `schema.org/Book` JSON-LD.
 - Every page footer carries an FTC-compliant affiliate disclosure.
-- Sitemap generation and `llms.txt` are intentionally disabled while
-  this is a review-only site — see "Before launch" above.
+- `jekyll-sitemap` generates `sitemap.xml`, referenced from `robots.txt`.
+  A real `llms.txt` is still pending.

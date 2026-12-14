@@ -1,8 +1,8 @@
-title: "Marcia Mount Shoop — Site Prototype"
+title: "Marcia W. Mount Shoop"
 tagline: Author, theologian, and speaker on embodiment, trauma, and healing
 description: >-
-  Internal prototype for the marciamountshoop.com redesign. Not the
-  live site — for client review only.
+  Marcia W. Mount Shoop writes and speaks at the intersection of
+  theology, embodiment, and justice.
 url: "https://davidauble.com"
 baseurl: "/mms_prototypes"
 lang: en-US
@@ -70,6 +70,7 @@ defaults:
 plugins:
   - jekyll-seo-tag
   - jekyll-feed
+  - jekyll-sitemap
 
 exclude:
   - Gemfile

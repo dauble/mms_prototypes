@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An internal, client-facing Jekyll site for reviewing design directions for Marcia Mount Shoop's author website. **This is not the live site** — every page is `noindex`/`nofollow` and `robots.txt` disallows all crawling. The client has chosen "Navy Classic" as the final direction, and the site now consists solely of that design: a fully click-through site (Home, Books, Book Detail, Writing & Talks, Speaking, About, Contact).
+A Jekyll site for Marcia Mount Shoop's author website, in production launch prep. The client has chosen "Navy Classic" as the final direction, and the site now consists solely of that design: a fully click-through site (Home, Books, Book Detail, Writing & Talks, Speaking, About, Contact). `robots.txt` now allows crawling and a sitemap is generated (`jekyll-sitemap`) — see `CHANGELOG.md` for the launch-prep pass that changed this.
 
 The other design directions that were previously built for comparison (multiple additional visual variants, plus a `/` gallery page linking between them) have been removed — this repo now contains a single design.
 
@@ -69,10 +69,10 @@ The Contact and Peace-ing Together Consulting forms use `form-name` values `cont
 - `jekyll-seo-tag` generates `<title>`, meta description, canonical, and Open Graph/Twitter Card tags from front matter
 - `schema.org/Person` JSON-LD on every page (`_includes/schema-person.html`); each book page adds `schema.org/Book` JSON-LD
 - Every page footer carries an FTC-compliant affiliate disclosure (`site.affiliate_disclosure` in `_config.yml`)
-- Sitemap generation and `llms.txt` are intentionally disabled while this remains a review-only site (would need re-enabling before going live)
+- `jekyll-sitemap` generates `sitemap.xml`; `robots.txt` references it. `llms.txt` is still pending.
 
 ## Before-launch placeholders (do not "fix" these without being asked — they're intentionally deferred)
 
 - Book covers / author photos: CSS placeholder blocks (`BOOK COVER`, `AUTHOR PHOTO`) until real images are committed
 - `social_links.x` in `_config.yml` is still a placeholder URL
-- The `noindex` meta tag and internal-review framing are meant to be stripped before the real site launches
+- The site is still deployed at the interim `davidauble.com/mms_prototypes/` URL pending the move to its real production host/domain

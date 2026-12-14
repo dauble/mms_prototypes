@@ -2,6 +2,16 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-14 — Launch prep: open robots.txt, re-enable sitemap, real title/description
+
+First pass of production-launch cleanup, ahead of the move off GitHub Pages to Dreamhost (tracked separately, pending domain + SSH details):
+
+- `robots.txt` now allows crawling (`Allow: /`, was `Disallow: /`) and references `sitemap.xml`, instead of blocking all crawlers for internal review.
+- Re-enabled `jekyll-sitemap` (added to `Gemfile` and `_config.yml`'s `plugins:` list) so a real sitemap is generated again.
+- `_config.yml`'s `title`/`description` replaced "Site Prototype" / "Internal prototype... for client review only" copy with the site's real title and description.
+- Updated `CLAUDE.md` and `README.md` to drop the now-inaccurate "review-only, noindex" framing and note the sitemap/robots.txt change.
+- Not yet done, pending the client's domain + Dreamhost access: `site.url`/`baseurl` in `_config.yml` still point at the interim `davidauble.com/mms_prototypes/` URL, and the GitHub Actions deploy workflow still targets GitHub Pages rather than Dreamhost. A real `llms.txt` is also still pending.
+
 ## 2026-12-14 — Bookshop.org and Barnes & Noble buttons for Embodying Antiracist Christianity
 
 - Per the client's publicist, `_books/embodying-antiracist-christianity.md`'s `vendors:` list now has four preorder buttons instead of two: Penguin Random House (primary, unchanged), Bookshop.org, Barnes & Noble, and Amazon (unchanged), in that order. `_layouts/book.html` already supported an arbitrary-length `vendors:` list, so no template changes were needed.
