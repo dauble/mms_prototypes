@@ -17,10 +17,19 @@ on_sale_date: "May 11, 2027"
 # On-sale date confirmed by the client 2026-12-05 (same date the book
 # originally had under its old title). formats still dropped
 # (Hardcover/eBook/audio unconfirmed) — add back once known.
+# Bookshop.org and Barnes & Noble preorder buttons added 2026-12-14 per
+# client's publicist request. Client-supplied Bookshop URL slug reads
+# "creating-a-habitus-of-liberatory-christianity" — an earlier working
+# title — but its ISBN (9798889844167) matches the client-supplied B&N
+# link, so it's used as given.
 vendors:
   - name: "Preorder now from Penguin Random House"
     url: "https://www.penguinrandomhouse.com/books/855156/embodying-antiracist-christianity-by-marcia-w-mount-shoop-phd/"
     primary: true
+  - name: "Preorder on Bookshop.org"
+    url: "https://bookshop.org/p/books/creating-a-habitus-of-liberatory-christianity-theology-trauma-and-the-work-of-racial-justice-in-the-church-marcia-w-mount-shoop-phd/0a8c3c9e8f40d4a0?ean=9798889844167"
+  - name: "Preorder from Barnes & Noble"
+    url: "https://www.barnesandnoble.com/w/embodying-antiracist-christianity-marcia-w-mount-shoop/1151571734?ean=9798889844167"
   - name: "Preorder on Amazon"
     url: "https://www.amazon.com/dp/B0HDXVWM2Q?lv=shuf&redirect=true&tag=randohouseinc7986-20&channelId=1&plpRedirect=mhFallback"
 press:
