@@ -2,20 +2,22 @@ name = "mms-contact-worker"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# Intercepts POSTs to /mms_prototypes/api/* on the zone that already
-# fronts GitHub Pages; everything else on the zone keeps hitting the
-# static site untouched.
+# Intercepts POSTs to /api/* on the zone fronting the production site;
+# everything else on the zone keeps hitting the static site untouched.
+# Requires marciamountshoop.com's DNS to be proxied through Cloudflare
+# (orange-clouded) — Workers only run on routes for Cloudflare-proxied
+# zones, so this won't fire if the domain points straight at Dreamhost.
 routes = [
-  { pattern = "davidauble.com/mms_prototypes/api/*", zone_name = "davidauble.com" }
+  { pattern = "marciamountshoop.com/api/*", zone_name = "marciamountshoop.com" }
 ]
 
 [vars]
 # Where notification emails are sent from/to. FROM_EMAIL's domain must
 # be verified in Resend before mail will actually send.
-FROM_EMAIL = "forms@davidauble.com"
+FROM_EMAIL = "forms@marciamountshoop.com"
 TO_EMAIL = "dauble2k5@gmail.com"
-SITE_ORIGIN = "https://davidauble.com"
-TURNSTILE_HOSTNAMES = "davidauble.com"
+SITE_ORIGIN = "https://marciamountshoop.com"
+TURNSTILE_HOSTNAMES = "marciamountshoop.com"
 
 # Secrets (do NOT put these here — set via `wrangler secret put <NAME>`):
 #   TURNSTILE_SECRET (preferred)

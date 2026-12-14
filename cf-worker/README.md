@@ -2,7 +2,7 @@
 
 Handles POSTs from the Option 2 Contact page and the Peace-ing Together
 Consulting inquiry form. GitHub Pages (where this site deploys) can't
-run server code, so this Worker sits in front of `davidauble.com` —
+run server code, so this Worker sits in front of `marciamountshoop.com` —
 already Cloudflare-proxied — and intercepts just `/mms_prototypes/api/*`,
 verifies a Turnstile challenge, and emails the submission via Resend.
 Everything else on the domain still serves from GitHub Pages untouched.
@@ -21,13 +21,13 @@ Everything else on the domain still serves from GitHub Pages untouched.
    ```
 
 3. **Create a Turnstile widget** — Cloudflare dashboard → Turnstile →
-   Add widget → domain `davidauble.com`. Copy the **Site Key** and
+   Add widget → domain `marciamountshoop.com`. Copy the **Site Key** and
    **Secret Key** it gives you.
 
 4. **Create a Resend account** (or swap in whatever email API you
    prefer — SendGrid/Mailgun/Postmark all work the same way, just
    change the `fetch` call in `src/index.js`). Verify a sending domain
-   (or subdomain, e.g. `mail.davidauble.com`) under Resend → Domains,
+   (or subdomain, e.g. `mail.marciamountshoop.com`) under Resend → Domains,
    and set `FROM_EMAIL` in `wrangler.toml` to an address on that
    domain. Create an API key.
 
@@ -50,7 +50,7 @@ Everything else on the domain still serves from GitHub Pages untouched.
    sending matching requests to the Worker instead of GitHub Pages.
 
 8. **Set the hostname allowlist** — production deploys should leave
-   `TURNSTILE_HOSTNAMES` in `wrangler.toml` at `davidauble.com`. For
+   `TURNSTILE_HOSTNAMES` in `wrangler.toml` at `marciamountshoop.com`. For
    local `wrangler dev`, set `TURNSTILE_HOSTNAMES=localhost,127.0.0.1`
    in `.dev.vars` instead; do not allow local hostnames in production.
 

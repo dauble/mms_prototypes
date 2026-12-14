@@ -1,23 +1,20 @@
 name: Purge Cloudflare Cache
 
 on:
-  pull_request_target:
-    branches:
-      - main
+  workflow_run:
+    workflows:
+      - "Deploy Jekyll site to Dreamhost"
     types:
-      - closed
+      - completed
 
 jobs:
   purge-cache:
-    if: github.event.pull_request.merged == true
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     name: Purge Cloudflare Cache
     permissions: {}
 
     steps:
-      - name: Wait for GitHub Pages to rebuild
-        run: sleep 30
-
       - name: Purge cache
         env:
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}

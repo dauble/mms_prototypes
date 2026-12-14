@@ -2,6 +2,15 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-14 — Dreamhost migration: domain, baseurl, and deploy workflow
+
+Client confirmed the production domain is `marciamountshoop.com`, served from the domain root, and that hosting is moving to Dreamhost with GitHub Actions auto-deploying on merge to `main`.
+
+- `_config.yml`: `url` is now `https://marciamountshoop.com`, `baseurl` is now `""` (was the `davidauble.com`/`/mms_prototypes` prototype review path).
+- `.github/workflows/deploy.yml`: replaced the GitHub Pages build/deploy with a Jekyll build + `rsync` over SSH to Dreamhost (`burnett01/rsync-deployments`). **Not yet functional** — needs `DREAMHOST_HOST`, `DREAMHOST_USERNAME`, `DREAMHOST_SSH_KEY`, and `DREAMHOST_REMOTE_PATH` added as repo secrets.
+- `.github/workflows/cloudflare-cache-purge.yml`: now triggers off the Dreamhost deploy workflow's completion (`workflow_run`) instead of a blind 30s sleep after a PR merge, so the purge reliably follows the actual deploy.
+- `cf-worker/wrangler.toml` and `cf-worker/README.md`: route, `SITE_ORIGIN`, `TURNSTILE_HOSTNAMES`, and `FROM_EMAIL` updated to `marciamountshoop.com`. **Requires** the domain's DNS to stay proxied through Cloudflare (orange-clouded) for the Worker route to fire, and a Resend-verified `marciamountshoop.com` sending domain — the Worker itself still needs a manual `wrangler deploy` once those are confirmed, and the Turnstile widget's allowed-hostname setting needs updating in the Cloudflare dashboard too.
+
 ## 2026-12-14 — Launch prep: open robots.txt, re-enable sitemap, real title/description
 
 First pass of production-launch cleanup, ahead of the move off GitHub Pages to Dreamhost (tracked separately, pending domain + SSH details):
