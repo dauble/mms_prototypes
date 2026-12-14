@@ -2,6 +2,11 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-14 — Bookshop.org and Barnes & Noble buttons for Embodying Antiracist Christianity
+
+- Per the client's publicist, `_books/embodying-antiracist-christianity.md`'s `vendors:` list now has four preorder buttons instead of two: Penguin Random House (primary, unchanged), Bookshop.org, Barnes & Noble, and Amazon (unchanged), in that order. `_layouts/book.html` already supported an arbitrary-length `vendors:` list, so no template changes were needed.
+- Bookshop.org and B&N URLs are the client's own links. Note: the Bookshop.org URL's slug reads "creating-a-habitus-of-liberatory-christianity" (an earlier working title for the book), but its ISBN (`ean=9798889844167`) matches the client-supplied Barnes & Noble link for *Embodying Antiracist Christianity*, so it's used as given — flagged here in case Bookshop.org hasn't updated the title on their end.
+
 ## 2026-12-08 — Interleaved the endorsement order
 
 - Per client feedback: the 10 `embodying-antiracist-christianity` endorsements in `_data/endorsements.yml` were reordered so Rev. Dr. Benjamin Boswell's four entries are spread throughout the list instead of consecutive. This is a fixed reorder, not per-visitor randomization — the carousel has no shuffle logic, so the order is the same for every visitor and every page load.
