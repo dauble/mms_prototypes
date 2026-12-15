@@ -14,7 +14,7 @@ Ongoing feedback and iteration is logged chronologically in `CHANGELOG.md` (newe
 
 ```sh
 bundle install              # install Ruby deps
-bundle exec jekyll serve    # local dev server, http://localhost:4000/mms_prototypes/ (note baseurl)
+bundle exec jekyll serve    # local dev server, http://localhost:4000/
 bundle exec jekyll build    # static build to _site/
 ```
 
@@ -32,6 +32,7 @@ The form backend (`api/contact.php`) is plain PHP that ships with the Jekyll bui
 - `assets/js/nav.js` — mobile nav toggle + the Writing & Talks type filter
 - `assets/js/form-status.js` — reads `?sent=`/`?error=` from the URL and reveals the matching success/error banner (PHP-backed forms, see "Forms / backend")
 - `assets/js/carousel.js`, `video-modal.js` — book/testimonial carousels and the speaking-page video modal, respectively (the homepage hero background is static CSS, no JS)
+- `assets/js/webmcp.js` — registers read-only WebMCP tools (`list_books`, `list_writing_and_talks`, `list_pages`) so a browser AI agent can answer questions about site content; no-ops in browsers without `document.modelContext`. Data comes from `<script type="application/json">` blocks Liquid renders into `_layouts/default.html`. The Contact and speaking-inquiry forms also carry declarative `toolname`/`tooldescription`/`toolparamdescription` attributes (see "Forms / backend")
 
 `_config.yml`'s `defaults:` block wires page/collection types to their layout via `scope.type` — check there when a page isn't picking up the layout you expect.
 
@@ -69,4 +70,3 @@ The Contact and Peace-ing Together Consulting forms use `form-name` values `cont
 
 - Book covers / author photos: CSS placeholder blocks (`BOOK COVER`, `AUTHOR PHOTO`) until real images are committed
 - `social_links.x` in `_config.yml` is still a placeholder URL
-- The site is still deployed at the interim `davidauble.com/mms_prototypes/` URL pending the move to its real production host/domain
