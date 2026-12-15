@@ -20,4 +20,4 @@ excerpt: >-
   Race, memory, and Eucharist in white-dominant churches, co-authored with
   Mary McClintock Fulkerson.
 ---
-[Marcia's fuller description of this book goes here.]
+*A Body Broken, A Body Betrayed* asks whether the Body of Christ can face the racial wounds carried by predominantly white Presbyterian and other mainline churches. Mount Shoop and Fulkerson take the Eucharist as a lens: the same sacrament that names Christ's body as broken and betrayed also exposes the church's own blindness to race and privilege. The book is an invitation for white-dominant congregations to let that remembering become a path toward redemption and healing.

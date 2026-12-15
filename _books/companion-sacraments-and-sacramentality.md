@@ -1,15 +1,19 @@
 ---
-title: "Companion to Sacraments and Sacramentality"
+title: "T&T Clark Handbook of Sacraments and Sacramentality"
 order: 6
 category: "Contributed Chapter"
 featured: false
+publisher: "T&T Clark"
+editors: "Martha Moore-Keish and James W. Farwell"
 cover: /assets/images/books/sacraments-and-sacramentality.jpg
 amazon_url: "#"
 description: >-
-  [Description of Marcia's contributed chapter in this companion volume
-  goes here, once details are confirmed.]
+  Marcia contributes a chapter to this handbook on sacraments and
+  sacramentality, edited by Martha Moore-Keish and James W. Farwell and
+  published by T&amp;T Clark.
 excerpt: >-
-  [One-sentence teaser pending — Marcia's contribution to this volume.]
+  Marcia contributes a chapter to this handbook on sacraments and
+  sacramentality, edited by Martha Moore-Keish and James W. Farwell.
 ---
 
-[Fuller description of Marcia's chapter goes here once confirmed.]
+Marcia's chapter appears in this wide-ranging handbook on sacraments and sacramentality, edited by Martha Moore-Keish and James W. Farwell and published by T&amp;T Clark.

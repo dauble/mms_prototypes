@@ -2,6 +2,18 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Replaced placeholder copy on book detail pages
+
+Client flagged that several book detail pages (e.g. `/books/let-the-bones-dance/`) still showed bracketed placeholder text. Audited all 14 files in `_books/` and replaced placeholder description/excerpt/body copy on 7 of them, pulling real facts from the legacy site (`archive.marciamountshoop.com`) and publisher pages where available, rather than inventing copy:
+
+- **Let the Bones Dance, Touchdowns for Jesus, A Body Broken, A Body Betrayed** — wrote real "About This Book" body copy paraphrased from the legacy site's and publisher's descriptions.
+- **Parenting as Spiritual Practice** — the legacy site had the chapter's actual subtitle ("Oceans of Love and Turbulent Seas: Mothering an Anxious Child and the Spirituality of Ambiguity"); used it to fill in `description`, `excerpt`, and body, and added a `chapter` front-matter field matching the convention used on other contributed-chapter pages.
+- **The Routledge Handbook of Religion and the Body** — found Marcia's actual chapter title ("Avoidance, Aversion, and Intellectualization: Embodied Brokenness in White Christianity") and the handbook's editors via the publisher's table of contents; added both.
+- **T&T Clark Handbook of Sacraments and Sacramentality** (file: `companion-sacraments-and-sacramentality.md`) — corrected the title to match the book's actual published title (it was previously mistitled "Companion to Sacraments and Sacramentality") and added its real editors and publisher. No record of Marcia's specific chapter title was found, so the body stays general rather than inventing one.
+- **Feasting on the Word** — no record of which specific lectionary passage(s) Marcia wrote found; removed the "once confirmed" placeholder sentence and tightened the existing body copy without adding unconfirmed specifics.
+
+No book covers, affiliate links, or `press:`/`endorsements.yml` entries were touched — those were already real. Verified with a full `bundle exec jekyll build` that all 7 pages render with no leftover bracketed placeholder text.
+
 ## 2026-12-15 — Added WebMCP support for browser AI agents (Edge Chat, etc.)
 
 Client wants a visitor using an in-browser AI agent (e.g. Microsoft Edge's "Chat" button) to be able to ask about the site's content and reach the forms. [WebMCP](https://developer.chrome.com/docs/ai/webmcp) is an experimental, still-unfinalized web standard (Chrome 149+, Edge 159+) for exactly this — it's implemented as progressive enhancement, so it's a no-op in every other browser:

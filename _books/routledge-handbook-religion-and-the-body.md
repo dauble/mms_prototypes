@@ -3,13 +3,18 @@ title: "The Routledge Handbook of Religion and the Body"
 order: 5
 category: "Contributed Chapter"
 featured: false
+chapter: "Avoidance, Aversion, and Intellectualization: Embodied Brokenness in White Christianity"
+editors: "Yudit Kornberg Greenberg and George Pati"
 cover: /assets/images/books/routledge-handbook.jpeg
 amazon_url: "#"
 description: >-
-  [Description of Marcia's contributed chapter in this handbook goes
-  here, once details are confirmed.]
+  Marcia contributes the chapter "Avoidance, Aversion, and
+  Intellectualization: Embodied Brokenness in White Christianity" to this
+  handbook, edited by Yudit Kornberg Greenberg and George Pati.
 excerpt: >-
-  [One-sentence teaser pending — Marcia's contribution to this handbook.]
+  Marcia contributes "Avoidance, Aversion, and Intellectualization:
+  Embodied Brokenness in White Christianity" to this handbook on religion
+  and the body.
 ---
 
-[Fuller description of Marcia's chapter goes here once confirmed.]
+"Avoidance, Aversion, and Intellectualization: Embodied Brokenness in White Christianity" is Marcia's chapter in this handbook, edited by Yudit Kornberg Greenberg and George Pati and published by Routledge.

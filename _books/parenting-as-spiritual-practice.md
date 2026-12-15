@@ -3,13 +3,18 @@ title: "Parenting as Spiritual Practice and Source for Theology"
 order: 9
 category: "Contributed Chapter"
 featured: false
+chapter: "Oceans of Love and Turbulent Seas: Mothering an Anxious Child and the Spirituality of Ambiguity"
 cover: /assets/images/books/parenting-as-spiritual-practice.jpg
 amazon_url: "#"
 description: >-
-  [Description of Marcia's contributed chapter in this volume goes
-  here, once details are confirmed.]
+  Marcia's chapter, "Oceans of Love and Turbulent Seas: Mothering an Anxious
+  Child and the Spirituality of Ambiguity," draws on her own experience
+  mothering an anxious child as a source for theological reflection on
+  ambiguity and spiritual practice.
 excerpt: >-
-  [One-sentence teaser pending — Marcia's contribution to this volume.]
+  Marcia contributes "Oceans of Love and Turbulent Seas: Mothering an
+  Anxious Child and the Spirituality of Ambiguity" to this volume on
+  parenting as spiritual practice.
 ---
 
-[Fuller description of Marcia's chapter goes here once confirmed.]
+"Oceans of Love and Turbulent Seas: Mothering an Anxious Child and the Spirituality of Ambiguity" is Marcia's chapter in this volume, drawing on her own experience mothering an anxious child to explore ambiguity as both a spiritual practice and a source for theological reflection.

@@ -18,4 +18,4 @@ excerpt: >-
   as a mirror for American life.
 ---
 
-[Marcia's fuller description of this book goes here.]
+*Touchdowns for Jesus and Other Signs of Apocalypse* asks why sports matter so much to so many people. Mount Shoop, a theologian and a football coach's wife, reads big-time sports as a mirror — a place where fanaticism, sexism, racism, and the abuse of power show up alongside the hope and belonging that keep fans coming back. The book is written for devoted fans and skeptics alike, pointing toward what's still life-giving in the games we love.
