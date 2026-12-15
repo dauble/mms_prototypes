@@ -8,11 +8,9 @@ amazon_url: "#"
 description: >-
   A volume in the widely used Feasting on the Word lectionary preaching
   resource, edited by David L. Bartlett and Barbara Brown Taylor.
-  [Description of Marcia's contributed essay(s) goes here once
-  confirmed.]
 excerpt: >-
   Marcia contributes lectionary commentary to this widely used preaching
   resource, edited by David L. Bartlett and Barbara Brown Taylor.
 ---
 
-[Fuller description of Marcia's contributed essay(s) goes here once confirmed.]
+Marcia contributes lectionary commentary to this volume of *Feasting on the Word*, covering Advent through Transfiguration in Year B, edited by David L. Bartlett and Barbara Brown Taylor.

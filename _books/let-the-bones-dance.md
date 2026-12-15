@@ -20,6 +20,4 @@ excerpt: >-
   work on how our bodies carry and release the stories we live.
 ---
 
-[Marcia's fuller description goes here — the questions the book asks, who it's for, and why she wrote it. This is where she can add the personal story behind the work, key themes readers will encounter, and how it connects to her ministry and advocacy.]
-
-[Additional context: awards, discussion-guide availability, or companion podcast/course, if any.]
+*Let the Bones Dance* opens with two questions: what does it mean to have a body, and how does that bodily, created nature relate to a life of faith? Mount Shoop argues that Christianity is, at its core, an incarnational faith — even though the tradition has often sidelined or distrusted the body, treating sin as the primary lens for embodied life. Drawing on story, poetics, and the metaphors of lived experience, the book explores the spiritual and theological promise already present in our bodies: an incarnational theology with healing at its heart. Honoring the body's own language, Mount Shoop suggests, is part of how the church — as the Body of Christ — finds new vitality.
