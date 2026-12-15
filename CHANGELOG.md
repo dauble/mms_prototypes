@@ -2,6 +2,18 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Replaced the Cloudflare Worker form backend with plain PHP
+
+Client decided against keeping Cloudflare in front of the domain at all — DNS for `marciamountshoop.com` will point straight at Dreamhost. That meant the Cloudflare Worker (which only runs on Cloudflare-proxied routes) couldn't handle the Contact/consulting forms anymore, so it's replaced with a PHP script that runs directly on Dreamhost:
+
+- Added `api/contact.php` — a line-for-line port of `cf-worker/src/index.js`'s logic: same `FORM_CONFIG`/`INQUIRY_TYPES`, same honeypot check, same Turnstile `siteverify` call and action/hostname validation, same Resend email call, same safe same-origin redirect with `?sent=`/`?error=`. Turnstile verification needs no Cloudflare proxy — it's a plain HTTPS call to `challenges.cloudflare.com` from the server.
+- Added `api/config.sample.php` as the template for the real `api/config.php`, which holds the Turnstile secret, Resend API key, and related settings. `config.php` is **server-only**: it's gitignored and excluded from the GitHub Actions rsync deploy (`.github/workflows/deploy.yml`'s new `exclude: api/config.php`), so a push to `main` never overwrites or deletes it. See `api/README.md` for one-time setup.
+- Removed `cf-worker/` entirely (Worker code, `wrangler.toml`, its README) and `.github/workflows/cloudflare-cache-purge.yml` (no longer applicable with no Cloudflare proxy in front).
+- Updated the two forms' `action` to `/api/contact.php` (was `/api/contact`, which relied on the Worker's route matching rather than a real file) — no other form markup changes.
+- `CLAUDE.md` / `README.md` updated to describe the PHP backend in place of the Worker.
+
+**Still needed before this works live**: create `api/config.php` on the Dreamhost server by hand (copy from `api/config.sample.php`, fill in real secrets) — see `api/README.md`.
+
 ## 2026-12-14 — Dreamhost migration: domain, baseurl, and deploy workflow
 
 Client confirmed the production domain is `marciamountshoop.com`, served from the domain root, and that hosting is moving to Dreamhost with GitHub Actions auto-deploying on merge to `main`.

@@ -1,0 +1,153 @@
+<?php
+// Handles both site forms (Contact: "contact-2a", Peace-ing Together
+// Consulting inquiry: "speaking-inquiry-2a"). Verifies a Cloudflare
+// Turnstile challenge, checks a honeypot field, and emails the
+// submission via Resend. Mirrors the Cloudflare Worker this replaced
+// (see CHANGELOG.md) so the form markup didn't need to change.
+
+const FORM_CONFIG = [
+    'contact-2a' => ['action' => 'contact'],
+    'speaking-inquiry-2a' => ['action' => 'speaking-inquiry'],
+];
+
+// Allowed values for the "Type of Inquiry" dropdown; anything else is
+// reported as "Not specified" rather than echoed into the email.
+const INQUIRY_TYPES = ['Speaking', 'Books', 'Consulting'];
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit('Method not allowed');
+}
+
+$configFile = __DIR__ . '/config.php';
+if (!is_file($configFile)) {
+    http_response_code(500);
+    exit('Missing config.php — see api/README.md');
+}
+$config = require $configFile;
+
+function safe_redirect_path(string $siteOrigin, string $path): string
+{
+    // Only ever redirect back within this site — never off to an
+    // attacker-supplied host, regardless of what's in the "redirect" field.
+    $resolved = $path === '' || $path[0] !== '/' ? '/' . $path : $path;
+    $url = parse_url($siteOrigin . $resolved);
+    $originUrl = parse_url($siteOrigin);
+    if (
+        $url === false
+        || ($url['host'] ?? '') !== ($originUrl['host'] ?? '')
+        || ($url['scheme'] ?? '') !== ($originUrl['scheme'] ?? '')
+    ) {
+        return $siteOrigin . '/';
+    }
+    return $siteOrigin . $resolved;
+}
+
+// Adds a query param without disturbing an existing #hash (the
+// consulting page's redirect target ends in #inquire).
+function with_param(string $url, string $key, string $value): string
+{
+    $hashPos = strpos($url, '#');
+    $hash = '';
+    if ($hashPos !== false) {
+        $hash = substr($url, $hashPos);
+        $url = substr($url, 0, $hashPos);
+    }
+    $separator = strpos($url, '?') === false ? '?' : '&';
+    return $url . $separator . http_build_query([$key => $value]) . $hash;
+}
+
+function verify_turnstile(string $token, ?string $ip, string $secret): ?array
+{
+    if ($token === '' || strlen($token) > 2048 || $secret === '') {
+        return null;
+    }
+    $body = ['secret' => $secret, 'response' => $token];
+    if ($ip) {
+        $body['remoteip'] = $ip;
+    }
+
+    $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query($body),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+    ]);
+    $response = curl_exec($ch);
+    $ok = $response !== false && curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
+    curl_close($ch);
+
+    if (!$ok) {
+        return null;
+    }
+    $decoded = json_decode($response, true);
+    return is_array($decoded) ? $decoded : null;
+}
+
+$formName = (string) ($_POST['form-name'] ?? '');
+$formConfig = FORM_CONFIG[$formName] ?? null;
+if (!$formConfig) {
+    http_response_code(400);
+    exit('Unknown form');
+}
+
+$redirectBase = safe_redirect_path($config['site_origin'], (string) ($_POST['redirect'] ?? '/'));
+
+// Honeypot: real visitors never see or fill this field.
+if (!empty($_POST['company'])) {
+    header('Location: ' . with_param($redirectBase, 'sent', '1'), true, 303);
+    exit;
+}
+
+$verification = verify_turnstile(
+    (string) ($_POST['cf-turnstile-response'] ?? ''),
+    $_SERVER['REMOTE_ADDR'] ?? null,
+    $config['turnstile_secret']
+);
+
+if (
+    !($verification['success'] ?? false)
+    || ($verification['action'] ?? null) !== $formConfig['action']
+    || !in_array($verification['hostname'] ?? null, $config['turnstile_hostnames'], true)
+) {
+    header('Location: ' . with_param($redirectBase, 'error', 'verification'), true, 303);
+    exit;
+}
+
+$name = substr((string) ($_POST['name'] ?? ''), 0, 200);
+$email = substr((string) ($_POST['email'] ?? ''), 0, 200);
+$rawInquiryType = (string) ($_POST['inquiry_type'] ?? '');
+$inquiryType = in_array($rawInquiryType, INQUIRY_TYPES, true) ? $rawInquiryType : 'Not specified';
+$message = substr((string) ($_POST['message'] ?? $_POST['details'] ?? ''), 0, 5000);
+
+$subjectPrefix = $inquiryType === 'Not specified' ? '' : "{$inquiryType} ";
+$payload = [
+    'from' => $config['from_email'],
+    'to' => $config['to_email'],
+    'reply_to' => $email !== '' ? $email : null,
+    'subject' => "New {$subjectPrefix}inquiry via {$formName} — " . ($name !== '' ? $name : 'no name given'),
+    'text' => "Form: {$formName}\nType of Inquiry: {$inquiryType}\nName: {$name}\nEmail: {$email}\n\n{$message}",
+];
+
+$ch = curl_init('https://api.resend.com/emails');
+curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => [
+        'Authorization: Bearer ' . $config['resend_api_key'],
+        'Content-Type: application/json',
+    ],
+    CURLOPT_POSTFIELDS => json_encode($payload),
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 10,
+]);
+curl_exec($ch);
+$emailOk = curl_getinfo($ch, CURLINFO_HTTP_CODE) < 300;
+curl_close($ch);
+
+if (!$emailOk) {
+    header('Location: ' . with_param($redirectBase, 'error', 'send'), true, 303);
+    exit;
+}
+
+header('Location: ' . with_param($redirectBase, 'sent', '1'), true, 303);

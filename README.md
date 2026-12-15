@@ -12,9 +12,10 @@ sitemap is generated.
    site: book/writing collections, SEO (`jekyll-seo-tag`, `schema.org`
    JSON-LD), FTC affiliate disclosure, and a responsive layout with mobile
    nav + a Writing & Talks type filter.
-2. **GitHub Pages deployment** — CI build/deploy workflow, plus a
-   Cloudflare cache-purge workflow that busts the CDN cache whenever a PR
-   merges to `main`.
+2. **GitHub Pages deployment** (since replaced — see CHANGELOG.md — the
+   site now deploys to Dreamhost) — CI build/deploy workflow, plus a
+   Cloudflare cache-purge workflow that busted the CDN cache whenever a
+   PR merged to `main`.
 3. **Multiple design directions explored** — several additional visual
    directions were built and compared client-side before "Navy Classic"
    was chosen; those comparison variants (and the gallery page that linked
@@ -24,12 +25,12 @@ sitemap is generated.
    endorsement-card layout.
 5. **First round of client feedback** (2026-07-24, see
    [CHANGELOG.md](CHANGELOG.md) for full detail):
-   - Swapped Netlify Forms for a custom **Cloudflare Worker** backend
-     (`cf-worker/`) since GitHub Pages can't run server-side code —
-     verifies Cloudflare Turnstile, checks a honeypot, validates the
-     expected Turnstile action + hostname, emails submissions via
-     Resend, and redirects back with a success/error status the page
-     displays.
+   - Swapped Netlify Forms for a custom server-side backend (a
+     Cloudflare Worker at the time, later replaced with plain PHP once
+     the site moved to Dreamhost — see CHANGELOG.md) — verifies
+     Cloudflare Turnstile, checks a honeypot, validates the expected
+     Turnstile action + hostname, emails submissions via Resend, and
+     redirects back with a success/error status the page displays.
    - Replaced text-abbreviation social icons with real inline SVG
      brand icons in the footer.
    - Gave testimonial quotes a contrasting full-width band background.
@@ -50,14 +51,14 @@ Ongoing feedback and iteration is logged chronologically in
 - `assets/css/main.css` — the design system
 - `assets/js/nav.js` — mobile nav toggle + Writing & Talks type filter
 - `assets/js/form-status.js` — reads `?sent=`/`?error=` from the URL
-  and reveals the matching success/error banner (used by the
-  Cloudflare Worker-backed forms)
-- `cf-worker/` — Cloudflare Worker that handles the Contact and
-  consulting-inquiry form submissions (Turnstile verification, honeypot
-  check, email via Resend); excluded from the Jekyll build. See
-  `cf-worker/README.md` for one-time setup.
-- `.github/workflows/` — CI build/deploy to GitHub Pages, and a
-  Cloudflare cache-purge workflow that runs on merge to `main`
+  and reveals the matching success/error banner (used by the PHP-backed
+  forms)
+- `api/contact.php` — handles the Contact and consulting-inquiry form
+  submissions (Turnstile verification, honeypot check, email via
+  Resend); ships with the Jekyll build. See `api/README.md` for
+  one-time setup of `api/config.php` on the server.
+- `.github/workflows/deploy.yml` — CI build/deploy to Dreamhost via
+  `rsync` over SSH on push to `main`
 
 ## Local development
 
