@@ -141,8 +141,9 @@ curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 10,
 ]);
-curl_exec($ch);
-$emailOk = curl_getinfo($ch, CURLINFO_HTTP_CODE) < 300;
+$emailResponse = curl_exec($ch);
+$emailHttpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$emailOk = $emailResponse !== false && $emailHttpCode >= 200 && $emailHttpCode < 300;
 curl_close($ch);
 
 if (!$emailOk) {
