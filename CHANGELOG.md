@@ -2,6 +2,14 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Carried over Google Analytics tracking from the archived site
+
+Client asked to bring the GA tracking from the old site (`archive.marciamountshoop.com`) over to this one.
+
+- Added the GA4 snippet (`gtag.js`) to `_layouts/default.html`'s `<head>`, guarded by `{% if site.google_analytics_id %}` so it's a no-op if the id is ever removed from config.
+- Added `google_analytics_id: "G-CNZZ7TWFFB"` to `_config.yml` — the same GA4 measurement ID found on the archived site, so history/continuity in Google Analytics is preserved.
+- The archived site's tag was the standard default `gtag('config', ...)` call with no custom options, so nothing beyond the measurement ID needed porting.
+
 ## 2026-12-15 — Fixed deploy wiping api/config.php, and a silent-failure bug in the Resend call
 
 Client reported the live contact form wasn't sending email, and that every deploy was wiping out the `api/config.php` they'd created on the server by hand. Two real bugs, both in the previous PR's work:

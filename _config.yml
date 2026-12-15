@@ -31,6 +31,10 @@ affiliate_disclosure: >-
 # `TURNSTILE_SECRET_KEY` binding. See cf-worker/README.md.
 turnstile_site_key: "0x4AAAAAAEQyGPxr98IJZP5r"
 
+# GA4 measurement ID, carried over from the archived prior site
+# (archive.marciamountshoop.com). Used in _layouts/default.html.
+google_analytics_id: "G-CNZZ7TWFFB"
+
 # jekyll-seo-tag / jekyll-sitemap read these
 twitter:
   card: summary_large_image
