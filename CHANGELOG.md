@@ -9,6 +9,12 @@ Client reported the live contact form wasn't sending email, and that every deplo
 - **The deploy's rsync `exclude` input did nothing.** `burnett01/rsync-deployments@7.0.2`'s `action.yml` has no `exclude` input at all (confirmed by reading it directly) — the `exclude: "api/config.php"` added in the last PR was silently accepted by GitHub Actions and ignored by the action, so `--delete` deleted `api/config.php` on every push to `main`. Fixed by moving the exclusion into `switches` itself (`--exclude=api/config.php`, which rsync's `--delete` does respect) — verified locally with a real `rsync` run that `config.php` survives a deploy while `contact.php` still updates.
 - **`api/contact.php`'s Resend send-success check was wrong.** `curl_getinfo(..., CURLINFO_HTTP_CODE) < 300` treats a fully failed request (connection error, DNS failure, etc., which reports code `0`) as success, since `0 < 300`. That could mask a real send failure as `?sent=1` with no visible error. Now checks `curl_exec()` didn't return `false` and the code is in `200`–`299`.
 
+## 2026-12-15 — Added site favicon
+
+- Added a favicon: a serif "M" monogram in coral on navy, drawn straight from the site's existing palette (`--navy`/`--coral` in `assets/css/main.css`) since there was no existing logo mark to adapt.
+- New files: `favicon.ico` (16/32/48px), `apple-touch-icon.png` (180×180) at the repo root; `assets/images/favicon/favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`; `site.webmanifest` at the repo root for Android/PWA icons.
+- `_layouts/default.html`: added `<link rel="icon">` (ico/svg/png), `<link rel="apple-touch-icon">`, and `<link rel="manifest">` tags to `<head>`.
+
 ## 2026-12-15 — Replaced the Cloudflare Worker form backend with plain PHP
 
 Client decided against keeping Cloudflare in front of the domain at all — DNS for `marciamountshoop.com` will point straight at Dreamhost. That meant the Cloudflare Worker (which only runs on Cloudflare-proxied routes) couldn't handle the Contact/consulting forms anymore, so it's replaced with a PHP script that runs directly on Dreamhost:
