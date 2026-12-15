@@ -2,6 +2,17 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Added stage-by-stage logging to the contact-form handler
+
+Client wasn't sure where to look when a Resend send fails, so `api/contact.php` now logs each stage (config missing, honeypot trip, Turnstile result, Resend send result) to PHP's error log via `error_log()`, prefixed `[contact.php]`. Never logs secrets, tokens, or the visitor's name/email/message — only which stage failed and why:
+
+- Turnstile request-level failures (network/DNS issue reaching `challenges.cloudflare.com`) log the HTTP code and curl error.
+- Turnstile validation failures log Cloudflare's own `error-codes`, the reported hostname, and which of success/action/hostname didn't match.
+- Resend send failures log the HTTP code, curl error, and a truncated (500-char) excerpt of Resend's response body — which is Resend's own error description (e.g. an unverified sending domain), not anything the visitor submitted.
+- A successful send also logs a one-line confirmation.
+
+`api/README.md` now has a "Debugging a failed submission" section pointing at Dreamhost's error log path and what each failure line means. Verified locally with a real PHP dev server + `curl` that the log lines appear as expected.
+
 ## 2026-12-15 — Carried over Google Analytics tracking from the archived site
 
 Client asked to bring the GA tracking from the old site (`archive.marciamountshoop.com`) over to this one.

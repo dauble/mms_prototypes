@@ -4,6 +4,16 @@
 // Turnstile challenge, checks a honeypot field, and emails the
 // submission via Resend. Mirrors the Cloudflare Worker this replaced
 // (see CHANGELOG.md) so the form markup didn't need to change.
+//
+// Logs each stage to PHP's error log (see api/README.md for where that
+// is on Dreamhost) so a failed submission can be traced without
+// guessing. Never logs secrets, tokens, or the visitor's name/email/
+// message — only which stage failed and why.
+
+function log_stage(string $message): void
+{
+    error_log("[contact.php] {$message}");
+}
 
 const FORM_CONFIG = [
     'contact-2a' => ['action' => 'contact'],
@@ -21,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $configFile = __DIR__ . '/config.php';
 if (!is_file($configFile)) {
+    log_stage('config.php missing — see api/README.md');
     http_response_code(500);
     exit('Missing config.php — see api/README.md');
 }
@@ -75,14 +86,21 @@ function verify_turnstile(string $token, ?string $ip, string $secret): ?array
         CURLOPT_TIMEOUT => 10,
     ]);
     $response = curl_exec($ch);
-    $ok = $response !== false && curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = curl_error($ch);
+    $ok = $response !== false && $httpCode === 200;
     curl_close($ch);
 
     if (!$ok) {
+        log_stage("Turnstile siteverify request failed — http_code={$httpCode} curl_error=\"{$curlError}\"");
         return null;
     }
     $decoded = json_decode($response, true);
-    return is_array($decoded) ? $decoded : null;
+    if (!is_array($decoded)) {
+        log_stage('Turnstile siteverify returned a non-JSON response');
+        return null;
+    }
+    return $decoded;
 }
 
 $formName = (string) ($_POST['form-name'] ?? '');
@@ -96,6 +114,7 @@ $redirectBase = safe_redirect_path($config['site_origin'], (string) ($_POST['red
 
 // Honeypot: real visitors never see or fill this field.
 if (!empty($_POST['company'])) {
+    log_stage("honeypot field filled on form \"{$formName}\" — treated as a bot, reporting success without emailing");
     header('Location: ' . with_param($redirectBase, 'sent', '1'), true, 303);
     exit;
 }
@@ -106,11 +125,19 @@ $verification = verify_turnstile(
     $config['turnstile_secret']
 );
 
-if (
-    !($verification['success'] ?? false)
-    || ($verification['action'] ?? null) !== $formConfig['action']
-    || !in_array($verification['hostname'] ?? null, $config['turnstile_hostnames'], true)
-) {
+$verificationOk = $verification['success'] ?? false;
+$actionOk = ($verification['action'] ?? null) === $formConfig['action'];
+$hostnameOk = in_array($verification['hostname'] ?? null, $config['turnstile_hostnames'], true);
+
+if (!$verificationOk || !$actionOk || !$hostnameOk) {
+    $errorCodes = implode(',', $verification['error-codes'] ?? []);
+    log_stage(
+        "Turnstile check failed on form \"{$formName}\" — success=" . ($verificationOk ? '1' : '0')
+        . ' action_ok=' . ($actionOk ? '1' : '0')
+        . ' hostname_ok=' . ($hostnameOk ? '1' : '0')
+        . " reported_hostname=\"" . ($verification['hostname'] ?? 'none') . '"'
+        . " error_codes=\"{$errorCodes}\""
+    );
     header('Location: ' . with_param($redirectBase, 'error', 'verification'), true, 303);
     exit;
 }
@@ -143,12 +170,22 @@ curl_setopt_array($ch, [
 ]);
 $emailResponse = curl_exec($ch);
 $emailHttpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$emailCurlError = curl_error($ch);
 $emailOk = $emailResponse !== false && $emailHttpCode >= 200 && $emailHttpCode < 300;
 curl_close($ch);
 
 if (!$emailOk) {
+    // Resend's error responses describe the API failure (e.g. an
+    // unverified sending domain) and don't contain the visitor's
+    // name/email/message, so it's safe to log — truncated, just in case.
+    $responseExcerpt = $emailResponse === false ? '(no response)' : substr($emailResponse, 0, 500);
+    log_stage(
+        "Resend send failed on form \"{$formName}\" — http_code={$emailHttpCode}"
+        . " curl_error=\"{$emailCurlError}\" response=\"{$responseExcerpt}\""
+    );
     header('Location: ' . with_param($redirectBase, 'error', 'send'), true, 303);
     exit;
 }
 
+log_stage("sent email for form \"{$formName}\" (inquiry_type=\"{$inquiryType}\")");
 header('Location: ' . with_param($redirectBase, 'sent', '1'), true, 303);
