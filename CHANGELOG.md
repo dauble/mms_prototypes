@@ -2,6 +2,12 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Added site favicon
+
+- Added a favicon: a serif "M" monogram in coral on navy, drawn straight from the site's existing palette (`--navy`/`--coral` in `assets/css/main.css`) since there was no existing logo mark to adapt.
+- New files: `favicon.ico` (16/32/48px), `apple-touch-icon.png` (180×180) at the repo root; `assets/images/favicon/favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`; `site.webmanifest` at the repo root for Android/PWA icons.
+- `_layouts/default.html`: added `<link rel="icon">` (ico/svg/png), `<link rel="apple-touch-icon">`, and `<link rel="manifest">` tags to `<head>`.
+
 ## 2026-12-15 — Replaced the Cloudflare Worker form backend with plain PHP
 
 Client decided against keeping Cloudflare in front of the domain at all — DNS for `marciamountshoop.com` will point straight at Dreamhost. That meant the Cloudflare Worker (which only runs on Cloudflare-proxied routes) couldn't handle the Contact/consulting forms anymore, so it's replaced with a PHP script that runs directly on Dreamhost:
