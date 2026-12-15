@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An internal, client-facing Jekyll site for reviewing design directions for Marcia Mount Shoop's author website. **This is not the live site** — every page is `noindex`/`nofollow` and `robots.txt` disallows all crawling. The client has chosen "Navy Classic" as the final direction, and the site now consists solely of that design: a fully click-through site (Home, Books, Book Detail, Writing & Talks, Speaking, About, Contact).
+A Jekyll site for Marcia Mount Shoop's author website, in production launch prep. The client has chosen "Navy Classic" as the final direction, and the site now consists solely of that design: a fully click-through site (Home, Books, Book Detail, Writing & Talks, Speaking, About, Contact). `robots.txt` now allows crawling and a sitemap is generated (`jekyll-sitemap`) — see `CHANGELOG.md` for the launch-prep pass that changed this.
 
 The other design directions that were previously built for comparison (multiple additional visual variants, plus a `/` gallery page linking between them) have been removed — this repo now contains a single design.
 
@@ -20,13 +20,7 @@ bundle exec jekyll build    # static build to _site/
 
 There is no test suite or linter configured for the Jekyll site. Validate changes by building and by checking the rendered HTML in `_site/`.
 
-Cloudflare Worker (`cf-worker/`, excluded from the Jekyll build):
-```sh
-cd cf-worker
-npm install
-npx wrangler dev       # local dev; needs .dev.vars for TURNSTILE_SECRET_KEY / RESEND_API_KEY
-npx wrangler deploy    # deploy — registers the route in wrangler.toml
-```
+The form backend (`api/contact.php`) is plain PHP that ships with the Jekyll build — see `api/README.md` for the one-time `config.php` setup on the server.
 
 ## Architecture
 
@@ -36,7 +30,7 @@ npx wrangler deploy    # deploy — registers the route in wrangler.toml
 - `_includes/` — nav, footer, and content modules (e.g. `_includes/endorsements.html`)
 - `assets/css/main.css` — the design system (colors, type, spacing)
 - `assets/js/nav.js` — mobile nav toggle + the Writing & Talks type filter
-- `assets/js/form-status.js` — reads `?sent=`/`?error=` from the URL and reveals the matching success/error banner (Cloudflare Worker-backed forms)
+- `assets/js/form-status.js` — reads `?sent=`/`?error=` from the URL and reveals the matching success/error banner (PHP-backed forms, see "Forms / backend")
 - `assets/js/carousel.js`, `video-modal.js` — book/testimonial carousels and the speaking-page video modal, respectively (the homepage hero background is static CSS, no JS)
 
 `_config.yml`'s `defaults:` block wires page/collection types to their layout via `scope.type` — check there when a page isn't picking up the layout you expect.
@@ -52,27 +46,27 @@ npx wrangler deploy    # deploy — registers the route in wrangler.toml
 
 ## Forms / backend
 
-GitHub Pages (the deploy target) serves static files only, so server-side form handling runs on a separate Cloudflare Worker (`cf-worker/`), fronting `davidauble.com` and intercepting `/mms_prototypes/api/*`: verifies a Cloudflare Turnstile challenge, checks a honeypot field, validates the expected Turnstile action + hostname, emails the submission via Resend, then redirects back with a `?sent=`/`?error=` status that `form-status.js` displays. See `cf-worker/README.md` for one-time setup (Turnstile widget, hostname allowlist, Resend domain, `wrangler secret put`).
+Dreamhost serves PHP directly, so `api/contact.php` handles both forms in-process: verifies a Cloudflare Turnstile challenge, checks a honeypot field, validates the expected Turnstile action + hostname, emails the submission via Resend, then redirects back with a `?sent=`/`?error=` status that `form-status.js` displays. Secrets (Turnstile secret key, Resend API key, etc.) live in `api/config.php` on the server only — not in git, and excluded from the GitHub Actions deploy's rsync so a push to `main` never touches it. See `api/README.md` for one-time setup.
 
-The Contact and Peace-ing Together Consulting forms use `form-name` values `contact-2a` and `speaking-inquiry-2a` (matched against `cf-worker/src/index.js`'s `ALLOWED_FORMS`) — these are internal identifiers left over from when this design was "Option 2a"; harmless to leave as-is, but if you rename them, update both the form markup and the deployed Worker together (the Worker isn't deployed by CI, see below).
+Turnstile itself needs no Cloudflare proxy in front of the domain — the widget is client-side and `contact.php` verifies the token with a plain HTTPS call to `challenges.cloudflare.com`.
 
-`turnstile_site_key` in `_config.yml` is now the real Site Key; the deployed Worker should store the matching secret as `TURNSTILE_SECRET` (preferred) or `TURNSTILE_SECRET_KEY` (legacy fallback) and validate `TURNSTILE_HOSTNAMES` against the hostname returned by Siteverify.
+The Contact and Peace-ing Together Consulting forms use `form-name` values `contact-2a` and `speaking-inquiry-2a` (matched against `api/contact.php`'s `FORM_CONFIG`) — these are internal identifiers left over from when this design was "Option 2a"; harmless to leave as-is, but if you rename them, update both the form markup and `contact.php` together.
+
+`turnstile_site_key` in `_config.yml` is the real Site Key; `api/config.php` on the server stores the matching secret and validates `turnstile_hostnames` against the hostname returned by Siteverify.
 
 ## CI/CD
 
-- `.github/workflows/deploy.yml` — builds with Jekyll (`JEKYLL_ENV=production`, baseurl from `actions/configure-pages`) and deploys to GitHub Pages on push to `main`. This is the **only** thing that builds/deploys the site — the repo's Pages source is set to `"GitHub Actions"` (`build_type: workflow`), not the legacy "deploy from a branch" mode, so there's no second, competing build happening outside this workflow.
-- `.github/workflows/cloudflare-cache-purge.yml` — purges the Cloudflare CDN cache on merge to `main` (site is Cloudflare-proxied in front of GitHub Pages)
-- The Cloudflare Worker (`cf-worker/`) is **not** deployed by CI — it's deployed manually via `npx wrangler deploy` per `cf-worker/README.md`
+- `.github/workflows/deploy.yml` — builds with Jekyll (`JEKYLL_ENV=production`) and deploys to Dreamhost via `rsync` over SSH on push to `main`. This is the **only** thing that builds/deploys the site. `api/config.php` is excluded from the rsync so the server-only secrets file is never overwritten or deleted.
 
 ## SEO / AEO
 
 - `jekyll-seo-tag` generates `<title>`, meta description, canonical, and Open Graph/Twitter Card tags from front matter
 - `schema.org/Person` JSON-LD on every page (`_includes/schema-person.html`); each book page adds `schema.org/Book` JSON-LD
 - Every page footer carries an FTC-compliant affiliate disclosure (`site.affiliate_disclosure` in `_config.yml`)
-- Sitemap generation and `llms.txt` are intentionally disabled while this remains a review-only site (would need re-enabling before going live)
+- `jekyll-sitemap` generates `sitemap.xml`; `robots.txt` references it. `llms.txt` is still pending.
 
 ## Before-launch placeholders (do not "fix" these without being asked — they're intentionally deferred)
 
 - Book covers / author photos: CSS placeholder blocks (`BOOK COVER`, `AUTHOR PHOTO`) until real images are committed
 - `social_links.x` in `_config.yml` is still a placeholder URL
-- The `noindex` meta tag and internal-review framing are meant to be stripped before the real site launches
+- The site is still deployed at the interim `davidauble.com/mms_prototypes/` URL pending the move to its real production host/domain

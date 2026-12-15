@@ -2,6 +2,37 @@
 
 All notable changes made during feedback/iteration sessions on this prototype site are logged here, newest first. This log (dated entries) is the versioning convention for this project — there's no separate semver number.
 
+## 2026-12-15 — Replaced the Cloudflare Worker form backend with plain PHP
+
+Client decided against keeping Cloudflare in front of the domain at all — DNS for `marciamountshoop.com` will point straight at Dreamhost. That meant the Cloudflare Worker (which only runs on Cloudflare-proxied routes) couldn't handle the Contact/consulting forms anymore, so it's replaced with a PHP script that runs directly on Dreamhost:
+
+- Added `api/contact.php` — a line-for-line port of `cf-worker/src/index.js`'s logic: same `FORM_CONFIG`/`INQUIRY_TYPES`, same honeypot check, same Turnstile `siteverify` call and action/hostname validation, same Resend email call, same safe same-origin redirect with `?sent=`/`?error=`. Turnstile verification needs no Cloudflare proxy — it's a plain HTTPS call to `challenges.cloudflare.com` from the server.
+- Added `api/config.sample.php` as the template for the real `api/config.php`, which holds the Turnstile secret, Resend API key, and related settings. `config.php` is **server-only**: it's gitignored and excluded from the GitHub Actions rsync deploy (`.github/workflows/deploy.yml`'s new `exclude: api/config.php`), so a push to `main` never overwrites or deletes it. See `api/README.md` for one-time setup.
+- Removed `cf-worker/` entirely (Worker code, `wrangler.toml`, its README) and `.github/workflows/cloudflare-cache-purge.yml` (no longer applicable with no Cloudflare proxy in front).
+- Updated the two forms' `action` to `/api/contact.php` (was `/api/contact`, which relied on the Worker's route matching rather than a real file) — no other form markup changes.
+- `CLAUDE.md` / `README.md` updated to describe the PHP backend in place of the Worker.
+
+**Still needed before this works live**: create `api/config.php` on the Dreamhost server by hand (copy from `api/config.sample.php`, fill in real secrets) — see `api/README.md`.
+
+## 2026-12-14 — Dreamhost migration: domain, baseurl, and deploy workflow
+
+Client confirmed the production domain is `marciamountshoop.com`, served from the domain root, and that hosting is moving to Dreamhost with GitHub Actions auto-deploying on merge to `main`.
+
+- `_config.yml`: `url` is now `https://marciamountshoop.com`, `baseurl` is now `""` (was the `davidauble.com`/`/mms_prototypes` prototype review path).
+- `.github/workflows/deploy.yml`: replaced the GitHub Pages build/deploy with a Jekyll build + `rsync` over SSH to Dreamhost (`burnett01/rsync-deployments`). **Not yet functional** — needs `DREAMHOST_HOST`, `DREAMHOST_USERNAME`, `DREAMHOST_SSH_KEY`, and `DREAMHOST_REMOTE_PATH` added as repo secrets.
+- `.github/workflows/cloudflare-cache-purge.yml`: now triggers off the Dreamhost deploy workflow's completion (`workflow_run`) instead of a blind 30s sleep after a PR merge, so the purge reliably follows the actual deploy.
+- `cf-worker/wrangler.toml` and `cf-worker/README.md`: route, `SITE_ORIGIN`, `TURNSTILE_HOSTNAMES`, and `FROM_EMAIL` updated to `marciamountshoop.com`. **Requires** the domain's DNS to stay proxied through Cloudflare (orange-clouded) for the Worker route to fire, and a Resend-verified `marciamountshoop.com` sending domain — the Worker itself still needs a manual `wrangler deploy` once those are confirmed, and the Turnstile widget's allowed-hostname setting needs updating in the Cloudflare dashboard too.
+
+## 2026-12-14 — Launch prep: open robots.txt, re-enable sitemap, real title/description
+
+First pass of production-launch cleanup, ahead of the move off GitHub Pages to Dreamhost (tracked separately, pending domain + SSH details):
+
+- `robots.txt` now allows crawling (`Allow: /`, was `Disallow: /`) and references `sitemap.xml`, instead of blocking all crawlers for internal review.
+- Re-enabled `jekyll-sitemap` (added to `Gemfile` and `_config.yml`'s `plugins:` list) so a real sitemap is generated again.
+- `_config.yml`'s `title`/`description` replaced "Site Prototype" / "Internal prototype... for client review only" copy with the site's real title and description.
+- Updated `CLAUDE.md` and `README.md` to drop the now-inaccurate "review-only, noindex" framing and note the sitemap/robots.txt change.
+- Not yet done, pending the client's domain + Dreamhost access: `site.url`/`baseurl` in `_config.yml` still point at the interim `davidauble.com/mms_prototypes/` URL, and the GitHub Actions deploy workflow still targets GitHub Pages rather than Dreamhost. A real `llms.txt` is also still pending.
+
 ## 2026-12-14 — Bookshop.org and Barnes & Noble buttons for Embodying Antiracist Christianity
 
 - Per the client's publicist, `_books/embodying-antiracist-christianity.md`'s `vendors:` list now has four preorder buttons instead of two: Penguin Random House (primary, unchanged), Bookshop.org, Barnes & Noble, and Amazon (unchanged), in that order. `_layouts/book.html` already supported an arbitrary-length `vendors:` list, so no template changes were needed.

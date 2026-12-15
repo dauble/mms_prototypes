@@ -77,7 +77,7 @@ permalink: /peace-ing-together-consulting/
     </div>
     <div class="form-status form-status--success" hidden data-form-status="sent">Thanks — your inquiry is on its way to Marcia's team.</div>
     <div class="form-status form-status--error" hidden data-form-status="error">Something went wrong sending that. Please try again, or email directly.</div>
-    <form class="inquiry__form" name="speaking-inquiry-2a" method="POST" action="{{ '/api/contact' | relative_url }}">
+    <form class="inquiry__form" name="speaking-inquiry-2a" method="POST" action="{{ '/api/contact.php' | relative_url }}">
       <input type="hidden" name="form-name" value="speaking-inquiry-2a">
       <input type="hidden" name="redirect" value="{{ '/peace-ing-together-consulting/' | relative_url }}#inquire">
       <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off">
