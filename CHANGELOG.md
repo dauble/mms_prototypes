@@ -14,6 +14,16 @@ Client flagged that several book detail pages (e.g. `/books/let-the-bones-dance/
 
 No book covers, affiliate links, or `press:`/`endorsements.yml` entries were touched — those were already real. Verified with a full `bundle exec jekyll build` that all 7 pages render with no leftover bracketed placeholder text.
 
+## 2026-12-15 — Added WebMCP support for browser AI agents (Edge Chat, etc.)
+
+Client wants a visitor using an in-browser AI agent (e.g. Microsoft Edge's "Chat" button) to be able to ask about the site's content and reach the forms. [WebMCP](https://developer.chrome.com/docs/ai/webmcp) is an experimental, still-unfinalized web standard (Chrome 149+, Edge 159+) for exactly this — it's implemented as progressive enhancement, so it's a no-op in every other browser:
+
+- Added `assets/js/webmcp.js`, which feature-detects `document.modelContext` and registers three read-only tools: `list_books`, `list_writing_and_talks` (filterable by `type`), and `list_pages`. Each reads its data from a `<script type="application/json">` block Liquid renders into `_layouts/default.html` from `site.books`, `site.writing`, and `site.pages`, so the data stays in sync with the actual content automatically.
+- Added declarative `toolname`/`tooldescription`/`toolparamdescription` attributes to the Contact (`contact-2a`) and speaking-inquiry (`speaking-inquiry-2a`) forms, so an agent can fill them out for the visitor — the visitor still reviews and presses the real Send button themselves (no `toolautosubmit`), since sending an inquiry is a consequential action.
+- Fixed two stale leftovers in `CLAUDE.md` from the Dreamhost migration: the local-dev command still referenced the old `/mms_prototypes` baseurl, and the "before-launch placeholders" list still called `davidauble.com/mms_prototypes/` the live URL — the site has since moved to `marciamountshoop.com`.
+
+**Not registered for Chrome/Edge's origin trial yet** — that requires a token tied to a specific domain and expires, and local Chrome/Edge flags (`chrome://flags/#enable-webmcp-testing`, `edge://flags` → "WebMCP for testing") are enough to verify the tools work. Register for the origin trial once the client wants this live in production browsers ahead of general availability.
+
 ## 2026-12-15 — Added stage-by-stage logging to the contact-form handler
 
 Client wasn't sure where to look when a Resend send fails, so `api/contact.php` now logs each stage (config missing, honeypot trip, Turnstile result, Resend send result) to PHP's error log via `error_log()`, prefixed `[contact.php]`. Never logs secrets, tokens, or the visitor's name/email/message — only which stage failed and why:

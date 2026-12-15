@@ -51,7 +51,44 @@
     {% include nav.html %}
     <main id="main-content">{{ content }}</main>
     {% include footer.html %}
+    <script type="application/json" id="webmcp-books-data">
+      [
+        {% for book in site.books %}
+        {
+          "title": {{ book.title | jsonify }},
+          "description": {{ book.description | jsonify }},
+          "category": {{ book.category | jsonify }},
+          "url": {{ book.url | relative_url | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    </script>
+    <script type="application/json" id="webmcp-writing-data">
+      [
+        {% for entry in site.writing %}
+        {
+          "title": {{ entry.title | jsonify }},
+          "type": {{ entry.type | jsonify }},
+          "excerpt": {{ entry.excerpt | jsonify }},
+          "url": {{ entry.url | relative_url | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    </script>
+    {% assign webmcp_pages = site.pages | where_exp: "p", "p.description and p.permalink" %}
+    <script type="application/json" id="webmcp-pages-data">
+      [
+        {% for p in webmcp_pages %}
+        {
+          "title": {{ p.title | jsonify }},
+          "description": {{ p.description | jsonify }},
+          "url": {{ p.url | relative_url | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    </script>
     <script src="{{ '/assets/js/nav.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/webmcp.js' | relative_url }}" defer></script>
     {% if page.layout == 'book' or page.url == '/peace-ing-together-consulting/'
     %}
     <script src="{{ '/assets/js/carousel.js' | relative_url }}" defer></script>

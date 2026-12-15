@@ -77,19 +77,20 @@ permalink: /peace-ing-together-consulting/
     </div>
     <div class="form-status form-status--success" hidden data-form-status="sent">Thanks — your inquiry is on its way to Marcia's team.</div>
     <div class="form-status form-status--error" hidden data-form-status="error">Something went wrong sending that. Please try again, or email directly.</div>
-    <form class="inquiry__form" name="speaking-inquiry-2a" method="POST" action="{{ '/api/contact.php' | relative_url }}">
+    <form class="inquiry__form" name="speaking-inquiry-2a" method="POST" action="{{ '/api/contact.php' | relative_url }}"
+          toolname="speaking-inquiry" tooldescription="Fills out the inquiry form to book Marcia Mount Shoop to speak or consult. The visitor reviews and sends it themselves.">
       <input type="hidden" name="form-name" value="speaking-inquiry-2a">
       <input type="hidden" name="redirect" value="{{ '/peace-ing-together-consulting/' | relative_url }}#inquire">
       <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="text" name="name" placeholder="Name" aria-label="Name" required>
-      <input type="email" name="email" placeholder="Email" aria-label="Email" required>
-      <select name="inquiry_type" aria-label="Type of Inquiry" required>
+      <input type="text" name="name" placeholder="Name" aria-label="Name" required toolparamdescription="The visitor's full name">
+      <input type="email" name="email" placeholder="Email" aria-label="Email" required toolparamdescription="The visitor's email address">
+      <select name="inquiry_type" aria-label="Type of Inquiry" required toolparamdescription="One of: Speaking, Books, Consulting">
         <option value="" disabled selected>Type of Inquiry</option>
         <option value="Speaking">Speaking</option>
         <option value="Books">Books</option>
         <option value="Consulting">Consulting</option>
       </select>
-      <textarea name="details" placeholder="Organization &amp; event details" aria-label="Organization &amp; event details" rows="3" required></textarea>
+      <textarea name="details" placeholder="Organization &amp; event details" aria-label="Organization &amp; event details" rows="3" required toolparamdescription="The organization and event details — type of event, date, audience, location"></textarea>
       <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}" data-action="speaking-inquiry"></div>
       <button type="submit">Send Inquiry</button>
     </form>

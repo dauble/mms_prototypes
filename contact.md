@@ -28,19 +28,21 @@ permalink: /contact/
 <section class="section--tight wrap" style="max-width:560px">
   <div class="form-status form-status--success" hidden data-form-status="sent">Thanks — your message is on its way to Marcia's team.</div>
   <div class="form-status form-status--error" hidden data-form-status="error">Something went wrong sending that. Please try again, or email directly.</div>
-  <form class="inquiry__form" name="contact-2a" method="POST" action="{{ '/api/contact.php' | relative_url }}" style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px">
+  <form class="inquiry__form" name="contact-2a" method="POST" action="{{ '/api/contact.php' | relative_url }}"
+        toolname="contact-marcia" tooldescription="Fills out the contact form to reach Marcia Mount Shoop's team with a speaking, books, or consulting inquiry. The visitor reviews and sends it themselves."
+        style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px">
     <input type="hidden" name="form-name" value="contact-2a">
     <input type="hidden" name="redirect" value="{{ '/contact/' | relative_url }}">
     <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="text" name="name" placeholder="Name" aria-label="Name" required style="background:var(--bg-soft)">
-    <input type="email" name="email" placeholder="Email" aria-label="Email" required style="background:var(--bg-soft)">
-    <select name="inquiry_type" aria-label="Type of Inquiry" required style="background-color:var(--bg-soft)">
+    <input type="text" name="name" placeholder="Name" aria-label="Name" required toolparamdescription="The visitor's full name" style="background:var(--bg-soft)">
+    <input type="email" name="email" placeholder="Email" aria-label="Email" required toolparamdescription="The visitor's email address" style="background:var(--bg-soft)">
+    <select name="inquiry_type" aria-label="Type of Inquiry" required toolparamdescription="One of: Speaking, Books, Consulting" style="background-color:var(--bg-soft)">
       <option value="" disabled selected>Type of Inquiry</option>
       <option value="Speaking">Speaking</option>
       <option value="Books">Books</option>
       <option value="Consulting">Consulting</option>
     </select>
-    <textarea name="message" placeholder="Message" aria-label="Message" rows="4" required style="background:var(--bg-soft)"></textarea>
+    <textarea name="message" placeholder="Message" aria-label="Message" rows="4" required toolparamdescription="The visitor's message or question" style="background:var(--bg-soft)"></textarea>
     <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}" data-action="contact"></div>
     <button type="submit" style="background:var(--navy);color:#fff">Send Message</button>
   </form>
